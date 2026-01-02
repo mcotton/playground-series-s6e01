@@ -1,0 +1,93 @@
+# Exploration Options
+
+## Current Best Scores
+| Model | CV RMSE | LB RMSE |
+|-------|---------|---------|
+| Linear Regression | 8.89 | 8.87 |
+| Random Forest (tuned) | 8.95 | 8.91 |
+| XGBoost (defaults) | 8.82 | 8.78 |
+
+---
+
+## To Explore
+
+### Residual Analysis
+- [x] Check which categorical groups have highest errors - little variance (~6.8-7.0)
+- [x] Check which numerical ranges have highest errors - high variance found
+- [x] Understand where model is making mistakes - struggles with low-performing students
+- [ ] Explore feature binning
+
+### Feature Engineering - Original Ideas
+- [ ] `study_hours * class_attendance` (interaction)
+- [ ] `study_hours ** 2` (diminishing returns?)
+- [ ] `sleep_hours * sleep_quality_encoded`
+- [ ] `study_hours / sleep_hours` (balance ratio)
+
+### Feature Engineering - From Residual Analysis
+Model struggles with low-performing students. Try:
+- [ ] `low_effort` flag: `(study_hours < 2) | (class_attendance < 60)`
+- [ ] `log_study_hours`: `np.log1p(study_hours)` - compress range for low values
+- [ ] `study_sleep_interaction`: `study_hours * sleep_hours`
+- [ ] Binned features for study_hours, class_attendance, sleep_hours
+
+### Prediction Clipping
+- [ ] Test clipping to 0-100 in CV (960 predictions over 100)
+- [ ] Compare clipped vs unclipped CV RMSE
+
+### Explore Over-100 Predictions
+- [ ] Analyze the 960 "super student" predictions
+- [ ] What features do they have in common?
+
+### XGBoost Tuning (later)
+- [ ] Lower learning_rate (0.1) with more n_estimators (300)
+- [ ] Adjust max_depth (try 4-8)
+- [ ] Try reg_alpha and reg_lambda
+
+### Alternative Approaches
+- [ ] XGBoost Option B: native categorical support (`enable_categorical=True`)
+- [ ] Try LightGBM
+- [ ] Ensemble multiple models
+
+---
+
+## Completed
+
+### EDA
+- [x] Checked distributions of categorical features
+- [x] Identified strong ordinal features: sleep_quality (~11pt spread), facility_rating (~9pt), study_method (~11pt)
+- [x] Identified weak features: course, exam_difficulty, gender, internet_access, age
+
+### Encoding
+- [x] Ordinal encoding for sleep_quality, facility_rating
+- [x] One-hot encoding for other categoricals
+- [x] Built ColumnTransformer pipeline
+
+### Model Experiments
+- [x] Linear Regression baseline
+- [x] Random Forest - learned about overfitting (train/CV gap)
+- [x] Tuned RF: max_depth=15, min_samples_leaf=25
+- [x] XGBoost defaults - best so far
+
+### Validation
+- [x] Confirmed CV matches LB for all models
+- [x] 5-fold CV with random_state=123
+
+---
+
+## Key Learnings
+1. Strong linear relationship with study_hours (0.76 correlation)
+2. Default RF overfits badly (gap of 5.7)
+3. XGBoost defaults have good regularization (gap of 0.13)
+4. Simple Linear Regression is competitive on this dataset
+5. fit_transform on train, transform on test (not fit_transform on both!)
+6. Model struggles most with low-performing students (low study_hours, low sleep, low scores)
+7. 960 predictions over 100, 322 predictions under 19 - clipping may help
+
+## Residual Analysis Findings
+- Categorical features: tight error variance (~6.8-7.0) - not much differentiation
+- Numeric features: high error variance - opportunity for improvement
+- Highest errors at:
+  - study_hours = 0.46 (error: 25.2)
+  - class_attendance = 56.54, ~94+ (error: 18.6)
+  - sleep_hours = 4.41 (error: 15.9)
+  - exam_score = 20-23 range (error: 16.5)
