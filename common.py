@@ -1,0 +1,153 @@
+import pandas as pd
+import numpy as np
+import matplotlib
+import matplotlib.pyplot as plt
+
+from sklearn.cluster import KMeans
+
+
+__all__ = [
+    'copy_data', 
+    'clean_data', 
+    'remove_outliers', 
+    'remove_duplicates', 
+    'make_cluster_features', 
+    'make_new_features', 
+    'get_target', 
+    'get_features', 
+    'encode_all_the_things', 
+    'fill_nas']
+
+####
+# Example Usage
+###
+
+# df = (train_df
+#           .pipe(copy_data)
+#           .pipe(clean_data)
+#           .pipe(remove_outliers)
+#           .pipe(remove_duplicates)
+#           .pipe(make_new_features)
+#           .pipe(encode_all_the_things)
+#           .pipe(fill_nas)
+#            )
+
+
+def copy_data(df):
+    return df.copy()
+
+
+def clean_data(df):
+    
+    orig_feature_names = df.columns
+
+    if 'id' in orig_feature_names:
+        df = df.drop('id', axis=1)
+    
+    clean_feature_names = [i.replace(' ', '_').lower() for i in orig_feature_names]
+
+    return df.rename(columns=dict(zip(orig_feature_names, clean_feature_names)))
+    
+
+def remove_outliers(df):    
+    return df
+
+
+def remove_duplicates(df):
+    df.drop_duplicates(inplace=True)
+    return df
+
+
+def get_target():
+    target = 'exam_score'
+    return target
+
+def get_features(df):
+    target = get_target()
+    features = list(df.columns)
+    
+    if target in features:
+        features.pop(features.index(target))
+        
+    return features
+
+def make_cluster_features(df):
+
+    combinations = [
+        # (['Duration', 'Heart_Rate'], 10),
+    ]
+
+    for c in combinations:
+    
+        cluster_features = c[0]
+        n_clusters = c[1]
+        
+        X = df[cluster_features]
+        
+        kmeans = KMeans(n_clusters=n_clusters, random_state=42)
+        labels = kmeans.fit_predict(X)
+        
+        df[f"{cluster_features[0]}_x_{cluster_features[1]}_cluster"] = labels
+
+    return df
+
+def make_new_features(df):
+
+    # Example of different ways to one-hot encode
+    # df = df.join(pd.get_dummies(df['Sex']))
+    # df = df.drop('Sex', axis=1)
+    # df['male'] = df['male'].apply(lambda x: 1 if x else 0)
+    # df['female'] = df['female'].apply(lambda x: 1 if x else 0)
+
+    # Example of creating feature from custom function
+    # df['BMR'] = df.apply(calculate_BMR, axis=1)
+
+    # Example of making cluster features
+    df = make_cluster_features(df)
+    
+    target = get_target()
+    features = get_features(df)
+    
+    for f1 in features:
+        for f2 in features:
+            # print(f"{f1}_x_{f2}")
+            if f1 != f2:
+                try:
+                    # df[f"{f1}_x_{f2}"] = df[f1] * df[f2]
+                    # df[f"{f1}_%_{f2}"] = df[f1] % df[f2]
+                    # print(f"{f1}_/_{f2}")
+                    # df[f"{f1}_/_{f2}"] = df[f1] / df[f2]
+                    # df[f"{f1}_square"] = df[f1] **2
+                    # df[f"{f1}_cube"] = df[f1] **3
+                    pass
+                except:
+                    pass   
+    
+    return df
+
+def encode_all_the_things(df):
+    target = get_target()
+
+    # if target in df.columns:
+    #     df[target] = df[target].map({'Extrovert': 0, 'Introvert': 1})
+    
+    # df['drained_after_socializing'] = df['drained_after_socializing'].map({'No': 0, 'Yes': 1})
+    # df['stage_fear'] = df['stage_fear'].map({'No': 0, 'Yes': 1})
+
+    
+    
+    return df
+
+def fill_nas(df):
+    
+    # return df.fillna(df.median())
+
+    
+    
+    return df
+
+
+
+
+
+
