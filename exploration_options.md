@@ -6,6 +6,7 @@
 | Linear Regression | 8.89 | 8.87 |
 | Random Forest (tuned) | 8.95 | 8.91 |
 | XGBoost (defaults) | 8.82 | 8.78 |
+| XGBoost + clipping | 8.82 | **8.78445** |
 
 ---
 
@@ -31,8 +32,8 @@ Model struggles with low-performing students. Try:
 - [ ] Binned features for study_hours, class_attendance, sleep_hours
 
 ### Prediction Clipping
-- [ ] Test clipping to 0-100 in CV (960 predictions over 100)
-- [ ] Compare clipped vs unclipped CV RMSE
+- [x] Test clipping to 0-100 - LB improved 8.78498 → 8.78445 (+0.00053)
+- [x] Keep clipping in final pipeline
 
 ### Explore Over-100 Predictions
 - [ ] Analyze the 960 "super student" predictions
