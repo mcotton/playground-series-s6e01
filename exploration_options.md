@@ -6,7 +6,8 @@
 | Linear Regression | 8.89 | 8.87 |
 | Random Forest (tuned) | 8.95 | 8.91 |
 | XGBoost (defaults) | 8.82 | 8.78 |
-| XGBoost + clipping | 8.82 | **8.78445** |
+| XGBoost + clipping | 8.82 | 8.78445 |
+| XGBoost + LR feature | 8.76 | **8.72136** |
 
 ---
 
@@ -48,6 +49,11 @@ Model struggles with low-performing students. Try:
 - [ ] XGBoost Option B: native categorical support (`enable_categorical=True`)
 - [ ] Try LightGBM
 - [ ] Ensemble multiple models
+
+### Stacking / Meta-Learning
+- [x] LR predictions as feature for XGBoost - LB improved to 8.72136
+- [ ] Fix potential data leakage: use out-of-fold (OOF) predictions for proper CV
+- [ ] Try adding RF predictions as feature too
 
 ---
 
