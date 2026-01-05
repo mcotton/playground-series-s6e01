@@ -8,7 +8,8 @@
 | XGBoost (defaults) | 8.82 | 8.78 |
 | XGBoost + clipping | 8.82 | 8.78445 |
 | XGBoost + LR feature | 8.76 | 8.72136 |
-| XGBoost + LR + sleep features | 8.76 | **8.72012** |
+| XGBoost + LR + sleep features | 8.76 | 8.72012 |
+| XGBoost tuned (lr=0.1, n_est=1000, depth=5) | 8.74 | **8.70191** |
 
 ---
 
@@ -43,10 +44,11 @@ Model struggles with low-performing students. Try:
 - [ ] Analyze the 960 "super student" predictions
 - [ ] What features do they have in common?
 
-### XGBoost Tuning (later)
-- [ ] Lower learning_rate (0.1) with more n_estimators (300)
-- [ ] Adjust max_depth (try 4-8)
+### XGBoost Tuning
+- [x] Lower learning_rate (0.1) with more n_estimators (1000) - improved LB to 8.70
+- [x] Adjust max_depth (5) - helped
 - [ ] Try reg_alpha and reg_lambda
+- [ ] Try even lower learning_rate (0.05) with more estimators
 
 ### Alternative Approaches
 - [ ] XGBoost Option B: native categorical support (`enable_categorical=True`)
