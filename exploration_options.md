@@ -7,7 +7,8 @@
 | Random Forest (tuned) | 8.95 | 8.91 |
 | XGBoost (defaults) | 8.82 | 8.78 |
 | XGBoost + clipping | 8.82 | 8.78445 |
-| XGBoost + LR feature | 8.76 | **8.72136** |
+| XGBoost + LR feature | 8.76 | 8.72136 |
+| XGBoost + LR + sleep features | 8.76 | **8.72012** |
 
 ---
 
@@ -20,10 +21,12 @@
 - [ ] Explore feature binning
 
 ### Feature Engineering - Original Ideas
-- [ ] `study_hours * class_attendance` (interaction)
-- [ ] `study_hours ** 2` (diminishing returns?)
-- [ ] `sleep_hours * sleep_quality_encoded`
-- [ ] `study_hours / sleep_hours` (balance ratio)
+- [x] `study_hours * class_attendance` (interaction) - hurt LB
+- [x] `study_hours ** 2` (diminishing returns?) - hurt LB
+- [x] `study_hours * sleep_hours` - hurt LB
+- [x] `sleep_hours * sleep_quality_encoded` - no improvement
+- [x] `study_hours / sleep_hours` (balance ratio) - no improvement
+- [ ] Try removing weak features (course, exam_difficulty, gender, internet_access, age)
 
 ### Feature Engineering - From Residual Analysis
 Model struggles with low-performing students. Try:

@@ -125,6 +125,13 @@ def make_new_features(df):
                     pass
                 except:
                     pass   
+
+    # These featues hurt CV and LB, XGBoost didn't like them
+    # df['study_x_attendance'] = df['study_hours'] * df['class_attendance']
+    # df['study_hours_sq'] = df['study_hours'] ** 2
+    # df['study_x_sleep'] = df['study_hours'] * df['sleep_hours']
+
+    
     
     return df
 
