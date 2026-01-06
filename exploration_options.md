@@ -42,6 +42,9 @@ Model struggles with low-performing students. Try:
 - Model is conservative, doesn't predict extremes well
 - LR and XGB errors correlated 0.98 - both fail on same cases
 - Explicit flags don't help - XGBoost already finds these patterns
+- Distribution comparison: high-error cases attend more but study less
+- study_hours * class_attendance showed signal but hurt LB (8.70683)
+- **Conclusion: Feature engineering has diminishing returns**
 
 ### Prediction Clipping
 - [x] Test clipping to 0-100 - LB improved 8.78498 → 8.78445 (+0.00053)
