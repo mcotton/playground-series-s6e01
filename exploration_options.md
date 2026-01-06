@@ -68,7 +68,7 @@ Model struggles with low-performing students. Try:
 - [x] **LightGBM** - similar CV to XGBoost (~8.75)
 - [x] **Blend XGB + LightGBM** - 50/50 blend improved LB to 8.69561
 - [ ] **CatBoost** - handles categoricals differently, add to blend
-- [ ] **Original dataset** - search for source data, more signal
+- [x] **Original dataset** - found, but synthetic train has identical distribution - won't help
 - [ ] Optimize blend weights (try 60/40, 70/30, etc.)
 - [ ] XGBoost Option B: native categorical support (`enable_categorical=True`)
 
