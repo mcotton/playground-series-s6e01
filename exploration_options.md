@@ -31,10 +31,17 @@
 
 ### Feature Engineering - From Residual Analysis
 Model struggles with low-performing students. Try:
-- [ ] `low_effort` flag: `(study_hours < 2) | (class_attendance < 60)`
+- [x] `low_effort` flag - didn't help (8.70401)
+- [x] `potential_ace` flag - didn't help
 - [ ] `log_study_hours`: `np.log1p(study_hours)` - compress range for low values
-- [ ] `study_sleep_interaction`: `study_hours * sleep_hours`
 - [ ] Binned features for study_hours, class_attendance, sleep_hours
+
+### High Error Analysis Findings
+- Over-predicted cases: very low effort (0.33 study, 53% attend) - model too optimistic
+- Under-predicted cases: moderate effort (3.7 study, 74% attend) - model too pessimistic
+- Model is conservative, doesn't predict extremes well
+- LR and XGB errors correlated 0.98 - both fail on same cases
+- Explicit flags don't help - XGBoost already finds these patterns
 
 ### Prediction Clipping
 - [x] Test clipping to 0-100 - LB improved 8.78498 → 8.78445 (+0.00053)
