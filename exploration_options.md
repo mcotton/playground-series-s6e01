@@ -67,10 +67,17 @@ Model struggles with low-performing students. Try:
 ### Alternative Approaches (Priority - to close 0.20 gap)
 - [x] **LightGBM** - similar CV to XGBoost (~8.75)
 - [x] **Blend XGB + LightGBM** - 50/50 blend improved LB to 8.69561
-- [ ] **CatBoost** - handles categoricals differently, add to blend
+- [x] **CatBoost** - CV 8.75, but 3-way blend hurt LB (8.70165 vs 8.69561)
 - [x] **Original dataset** - found, but synthetic train has identical distribution - won't help
 - [ ] Optimize blend weights (try 60/40, 70/30, etc.)
 - [ ] XGBoost Option B: native categorical support (`enable_categorical=True`)
+
+### Advanced Techniques (to close remaining 0.19 gap)
+- [ ] Advanced stacking - train a meta-learner (Ridge/LR) on base model OOF predictions
+- [ ] Neural network (TabNet, simple MLP)
+- [ ] Aggressive hyperparameter search (Optuna, GridSearchCV)
+- [ ] Feature selection - remove weak features, see if it helps
+- [ ] Target transformation - try log(exam_score) or other transforms
 
 ### Stacking / Meta-Learning
 - [x] LR predictions as feature for XGBoost - LB improved to 8.72136
