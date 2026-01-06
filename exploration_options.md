@@ -9,7 +9,8 @@
 | XGBoost + clipping | 8.82 | 8.78445 |
 | XGBoost + LR feature | 8.76 | 8.72136 |
 | XGBoost + LR + sleep features | 8.76 | 8.72012 |
-| XGBoost tuned (lr=0.1, n_est=1000, depth=5) | 8.74 | **8.70191** |
+| XGBoost tuned (lr=0.1, n_est=1000, depth=5) | 8.74 | 8.70191 |
+| **XGB + LightGBM 50/50 blend** | - | **8.69561** |
 
 ---
 
@@ -64,10 +65,11 @@ Model struggles with low-performing students. Try:
 - [ ] Try even lower learning_rate (0.05) with more estimators
 
 ### Alternative Approaches (Priority - to close 0.20 gap)
-- [ ] **LightGBM** - different boosting algorithm, quick to test
-- [ ] **CatBoost** - handles categoricals differently
+- [x] **LightGBM** - similar CV to XGBoost (~8.75)
+- [x] **Blend XGB + LightGBM** - 50/50 blend improved LB to 8.69561
+- [ ] **CatBoost** - handles categoricals differently, add to blend
 - [ ] **Original dataset** - search for source data, more signal
-- [ ] **Blend multiple models** - average XGB + LightGBM + CatBoost to reduce variance
+- [ ] Optimize blend weights (try 60/40, 70/30, etc.)
 - [ ] XGBoost Option B: native categorical support (`enable_categorical=True`)
 
 ### Stacking / Meta-Learning
