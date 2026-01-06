@@ -44,7 +44,10 @@ Model struggles with low-performing students. Try:
 - Explicit flags don't help - XGBoost already finds these patterns
 - Distribution comparison: high-error cases attend more but study less
 - study_hours * class_attendance showed signal but hurt LB (8.70683)
-- **Conclusion: Feature engineering has diminishing returns**
+- Decision tree to predict errors: only lr_preds (64%) matters, couldn't isolate high-error cases
+- Only 2% of cases have high error (>20) - too rare to engineer for
+- Categorical breakdown: no significant variation
+- **Conclusion: High-error cases are random noise, not a pattern. Move to different algorithms.**
 
 ### Prediction Clipping
 - [x] Test clipping to 0-100 - LB improved 8.78498 → 8.78445 (+0.00053)
@@ -60,10 +63,12 @@ Model struggles with low-performing students. Try:
 - [ ] Try reg_alpha and reg_lambda
 - [ ] Try even lower learning_rate (0.05) with more estimators
 
-### Alternative Approaches
+### Alternative Approaches (Priority - to close 0.20 gap)
+- [ ] **LightGBM** - different boosting algorithm, quick to test
+- [ ] **CatBoost** - handles categoricals differently
+- [ ] **Original dataset** - search for source data, more signal
+- [ ] **Blend multiple models** - average XGB + LightGBM + CatBoost to reduce variance
 - [ ] XGBoost Option B: native categorical support (`enable_categorical=True`)
-- [ ] Try LightGBM
-- [ ] Ensemble multiple models
 
 ### Stacking / Meta-Learning
 - [x] LR predictions as feature for XGBoost - LB improved to 8.72136
