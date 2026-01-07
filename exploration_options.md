@@ -10,7 +10,8 @@
 | XGBoost + LR feature | 8.76 | 8.72136 |
 | XGBoost + LR + sleep features | 8.76 | 8.72012 |
 | XGBoost tuned (lr=0.1, n_est=1000, depth=5) | 8.74 | 8.70191 |
-| **XGB + LightGBM 50/50 blend** | - | **8.69561** |
+| XGB + LightGBM 50/50 blend | - | 8.69561 |
+| **XGB + LightGBM hill climb** | - | **8.69504** |
 
 ---
 
@@ -69,12 +70,12 @@ Model struggles with low-performing students. Try:
 - [x] **Blend XGB + LightGBM** - 50/50 blend improved LB to 8.69561
 - [x] **CatBoost** - CV 8.75, but 3-way blend hurt LB (8.70165 vs 8.69561)
 - [x] **Original dataset** - found, but synthetic train has identical distribution - won't help
-- [ ] Optimize blend weights (try 60/40, 70/30, etc.)
+- [x] Optimize blend weights - done via hill climbing
 - [ ] XGBoost Option B: native categorical support (`enable_categorical=True`)
 
 ### Advanced Techniques (to close remaining 0.19 gap)
 - [ ] Advanced stacking - train a meta-learner (Ridge/LR) on base model OOF predictions
-- [ ] Hill climbing - optimize blend weights with scipy.optimize
+- [x] Hill climbing - optimize blend weights with scipy.optimize - improved to 8.69504 (XGB=0.61, LGB=0.39)
 - [ ] Aggressive hyperparameter search (Optuna, GridSearchCV)
 - [ ] Feature selection - remove weak features, see if it helps
 - [ ] Target transformation - try log(exam_score) or other transforms
