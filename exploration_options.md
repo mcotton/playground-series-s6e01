@@ -69,7 +69,7 @@ Model struggles with low-performing students. Try:
 ### Alternative Approaches (Priority - to close 0.20 gap)
 - [x] **LightGBM** - similar CV to XGBoost (~8.75)
 - [x] **Blend XGB + LightGBM** - 50/50 blend improved LB to 8.69561
-- [x] **CatBoost** - CV 8.75, but 3-way blend hurt LB (8.70165 vs 8.69561)
+- [x] **CatBoost** - CV 8.75, 3-way blend hurt LB (8.70165), RidgeCV blend also hurt (coef=0.095, LB 8.69579)
 - [x] **Original dataset** - found, but synthetic train has identical distribution - won't help
 - [x] Optimize blend weights - done via hill climbing
 - [ ] XGBoost Option B: native categorical support (`enable_categorical=True`)
