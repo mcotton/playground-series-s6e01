@@ -11,7 +11,8 @@
 | XGBoost + LR + sleep features | 8.76 | 8.72012 |
 | XGBoost tuned (lr=0.1, n_est=1000, depth=5) | 8.74 | 8.70191 |
 | XGB + LightGBM 50/50 blend | - | 8.69561 |
-| **XGB + LightGBM hill climb** | - | **8.69504** |
+| XGB + LightGBM hill climb | - | 8.69504 |
+| **XGB + LightGBM RidgeCV** | - | **8.69500** |
 
 ---
 
@@ -74,7 +75,7 @@ Model struggles with low-performing students. Try:
 - [ ] XGBoost Option B: native categorical support (`enable_categorical=True`)
 
 ### Advanced Techniques (to close remaining 0.19 gap)
-- [ ] Advanced stacking - train a meta-learner (Ridge/LR) on base model OOF predictions
+- [x] Advanced stacking - RidgeCV on OOF predictions - same as hill climb (8.69500)
 - [x] Hill climbing - optimize blend weights with scipy.optimize - improved to 8.69504 (XGB=0.61, LGB=0.39)
 - [ ] Aggressive hyperparameter search (Optuna, GridSearchCV)
 - [ ] Feature selection - remove weak features, see if it helps
