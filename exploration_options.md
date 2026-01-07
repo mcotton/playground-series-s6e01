@@ -74,10 +74,14 @@ Model struggles with low-performing students. Try:
 
 ### Advanced Techniques (to close remaining 0.19 gap)
 - [ ] Advanced stacking - train a meta-learner (Ridge/LR) on base model OOF predictions
-- [ ] Neural network (TabNet, simple MLP)
+- [ ] Hill climbing - optimize blend weights with scipy.optimize
 - [ ] Aggressive hyperparameter search (Optuna, GridSearchCV)
 - [ ] Feature selection - remove weak features, see if it helps
 - [ ] Target transformation - try log(exam_score) or other transforms
+
+### Low Priority (save for later)
+- [ ] Neural network (TabNet, MLP) - low expected return for tabular data, but adds blend diversity
+- [ ] Entity embeddings for categoricals
 
 ### Stacking / Meta-Learning
 - [x] LR predictions as feature for XGBoost - LB improved to 8.72136
