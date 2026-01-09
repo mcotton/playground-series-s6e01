@@ -13,7 +13,8 @@
 | XGB + LightGBM 50/50 blend | - | 8.69561 |
 | XGB + LightGBM hill climb | - | 8.69504 |
 | XGB + LightGBM RidgeCV | - | 8.69500 |
-| **XGB + LGB + CatBoost + TabM RidgeCV** | - | **8.69292** |
+| XGB + LGB + CatBoost + TabM RidgeCV | - | 8.69292 |
+| **XGB + LGB + TabM RidgeCV** | - | **8.69272** |
 
 ---
 
