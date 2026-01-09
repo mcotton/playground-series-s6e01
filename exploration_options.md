@@ -12,7 +12,8 @@
 | XGBoost tuned (lr=0.1, n_est=1000, depth=5) | 8.74 | 8.70191 |
 | XGB + LightGBM 50/50 blend | - | 8.69561 |
 | XGB + LightGBM hill climb | - | 8.69504 |
-| **XGB + LightGBM RidgeCV** | - | **8.69500** |
+| XGB + LightGBM RidgeCV | - | 8.69500 |
+| **XGB + LGB + CatBoost + TabM RidgeCV** | - | **8.69292** |
 
 ---
 
@@ -82,7 +83,7 @@ Model struggles with low-performing students. Try:
 - [ ] Target transformation - try log(exam_score) or other transforms
 
 ### Low Priority (save for later)
-- [ ] Neural network (TabNet, MLP) - low expected return for tabular data, but adds blend diversity
+- [x] Neural network (TabM) - negative coefficient but improved blend to 8.69292
 - [ ] Entity embeddings for categoricals
 
 ### Stacking / Meta-Learning
