@@ -16,7 +16,8 @@
 | XGB + LGB + CatBoost + TabM RidgeCV | - | 8.69292 |
 | XGB + LGB + TabM RidgeCV | - | 8.69272 |
 | XGB native cat + LGB + TabM RidgeCV | - | 8.68830 |
-| **XGB + XGB native + LGB + TabM RidgeCV** | - | **8.68739** |
+| XGB + XGB native + LGB + TabM RidgeCV | - | 8.68739 |
+| **XGB tuned + XGB native + LGB + TabM RidgeCV** | 8.665 | **8.61646** |
 
 ---
 
