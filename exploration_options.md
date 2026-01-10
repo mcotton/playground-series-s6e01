@@ -79,6 +79,8 @@ Model struggles with low-performing students. Try:
 - [x] Optimize blend weights - done via hill climbing
 - [x] XGBoost Option B: native categorical support - improved blend to 8.68830
 - [ ] LightGBM native categorical - LGB also supports it, could add diversity like XGB native did
+- [ ] Test dropping LightGBM from blend - coefficient went negative after XGB tuning
+- [ ] Tune LightGBM - similar params to XGB (lower LR, more estimators)
 - [ ] Re-try CatBoost in 5-model blend - with 4 models working, might help now
 
 ### Advanced Techniques (to close remaining 0.19 gap)
