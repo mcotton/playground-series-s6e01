@@ -14,7 +14,8 @@
 | XGB + LightGBM hill climb | - | 8.69504 |
 | XGB + LightGBM RidgeCV | - | 8.69500 |
 | XGB + LGB + CatBoost + TabM RidgeCV | - | 8.69292 |
-| **XGB + LGB + TabM RidgeCV** | - | **8.69272** |
+| XGB + LGB + TabM RidgeCV | - | 8.69272 |
+| **XGB native cat + LGB + TabM RidgeCV** | - | **8.68830** |
 
 ---
 
@@ -74,7 +75,7 @@ Model struggles with low-performing students. Try:
 - [x] **CatBoost** - CV 8.75, 3-way blend hurt LB (8.70165), RidgeCV blend also hurt (coef=0.095, LB 8.69579)
 - [x] **Original dataset** - found, but synthetic train has identical distribution - won't help
 - [x] Optimize blend weights - done via hill climbing
-- [ ] XGBoost Option B: native categorical support (`enable_categorical=True`)
+- [x] XGBoost Option B: native categorical support - improved blend to 8.68830
 
 ### Advanced Techniques (to close remaining 0.19 gap)
 - [x] Advanced stacking - RidgeCV on OOF predictions - same as hill climb (8.69500)
