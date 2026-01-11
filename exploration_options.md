@@ -17,7 +17,8 @@
 | XGB + LGB + TabM RidgeCV | - | 8.69272 |
 | XGB native cat + LGB + TabM RidgeCV | - | 8.68830 |
 | XGB + XGB native + LGB + TabM RidgeCV | - | 8.68739 |
-| **XGB tuned + XGB native + LGB + TabM RidgeCV** | 8.665 | **8.61646** |
+| XGB tuned + XGB native + LGB + TabM RidgeCV | 8.665 | 8.61646 |
+| **+ target encoding + leakage fix** | 8.858 | **8.61458** |
 
 ---
 
@@ -36,6 +37,14 @@
 - [x] `sleep_hours * sleep_quality_encoded` - no improvement
 - [x] `study_hours / sleep_hours` (balance ratio) - no improvement
 - [ ] Try removing weak features (course, exam_difficulty, gender, internet_access, age)
+
+### Feature Engineering - Synthetic Data Strategies
+- [x] Target encoding (OOF) - encode categoricals by target mean - minimal improvement (8.61458)
+- [ ] Frequency encoding - encode by category frequency
+- [ ] Statistical aggregations - group by categorical, compute stats on numerics
+- [ ] Combination/interaction encoding - combine categoricals, then target encode
+- [ ] Residual features - use LR residuals as feature
+- [ ] Numeric binning + encoding - bin numerics, then target encode
 
 ### Feature Engineering - From Residual Analysis
 Model struggles with low-performing students. Try:
