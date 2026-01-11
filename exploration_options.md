@@ -83,12 +83,36 @@ Model struggles with low-performing students. Try:
 - [ ] Tune LightGBM - similar params to XGB (lower LR, more estimators)
 - [ ] Re-try CatBoost in 5-model blend - with 4 models working, might help now
 
-### Advanced Techniques (to close remaining 0.19 gap)
+### To reach 8.4 (gap: 0.216)
+
+**Multi-level stacking**
+- [ ] Level 2 stacking - train new XGB/LGB on Level 1 OOF predictions
+
+**More diverse models**
+- [ ] ExtraTrees - different splitting strategy than RF
+- [ ] KNN Regressor - completely different paradigm
+- [ ] ElasticNet - linear with L1+L2 regularization
+- [ ] SVR - support vector regression
+
+**Target transformation**
+- [ ] np.log1p(exam_score) - train models, np.expm1() predictions
+
+**Pseudo-labeling**
+- [ ] Use high-confidence test predictions as additional training data
+
+**Seed averaging**
+- [ ] Average predictions from models with different random seeds
+- [ ] Try 10-fold instead of 5-fold CV
+
+**Research**
+- [ ] Check Kaggle discussion forums for competition insights
+
+---
+
+### Advanced Techniques (completed)
 - [x] Advanced stacking - RidgeCV on OOF predictions - same as hill climb (8.69500)
 - [x] Hill climbing - optimize blend weights with scipy.optimize - improved to 8.69504 (XGB=0.61, LGB=0.39)
-- [ ] Aggressive hyperparameter search (Optuna, GridSearchCV)
-- [ ] Feature selection - remove weak features, see if it helps
-- [ ] Target transformation - try log(exam_score) or other transforms
+- [x] XGBoost hyperparameter tuning - improved blend to 8.61646
 
 ### Low Priority (save for later)
 - [x] Neural network (TabM) - negative coefficient but improved blend to 8.69292
@@ -96,6 +120,7 @@ Model struggles with low-performing students. Try:
 
 ### Stacking / Meta-Learning
 - [x] LR predictions as feature for XGBoost - LB improved to 8.72136
+- [ ] Try LR in blend instead of stacked feature - compare approaches
 - [ ] Fix potential data leakage: use out-of-fold (OOF) predictions for proper CV
 - [ ] Try adding RF predictions as feature too
 
