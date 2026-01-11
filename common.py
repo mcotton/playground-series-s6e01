@@ -127,16 +127,16 @@ def make_new_features(df):
                     pass   
 
     # These featues hurt CV and LB, XGBoost didn't like them
-    df['study_x_attendance'] = df['study_hours'] * df['class_attendance']
-    df['study_hours_sq'] = df['study_hours'] ** 2
-    df['study_x_sleep'] = df['study_hours'] * df['sleep_hours']
+    # df['study_x_attendance'] = df['study_hours'] * df['class_attendance']
+    # df['study_hours_sq'] = df['study_hours'] ** 2
+    # df['study_x_sleep'] = df['study_hours'] * df['sleep_hours']
 
     # trying to identify the groups that miss by > +-30 points, slightly hurt score
-    df['very_low_effort'] = ((df['study_hours'] < 1) & (df['class_attendance'] < 60)).astype(int)
-    df['potential_ace'] = ((df['study_hours'] > 3) & (df['class_attendance'] > 70) & (df['sleep_hours'] > 7)).astype(int)
+    # df['very_low_effort'] = ((df['study_hours'] < 1) & (df['class_attendance'] < 60)).astype(int)
+    # df['potential_ace'] = ((df['study_hours'] > 3) & (df['class_attendance'] > 70) & (df['sleep_hours'] > 7)).astype(int)
 
     # High-error cases have ~44 lower study_hours * attendance, it slightly hurt score
-    df['study_attendance_multi'] = df['study_hours'] * df['class_attendance']
+    # df['study_attendance_multi'] = df['study_hours'] * df['class_attendance']
     
     return df
 
