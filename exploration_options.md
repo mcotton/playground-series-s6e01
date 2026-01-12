@@ -18,7 +18,8 @@
 | XGB native cat + LGB + TabM RidgeCV | - | 8.68830 |
 | XGB + XGB native + LGB + TabM RidgeCV | - | 8.68739 |
 | XGB tuned + XGB native + LGB + TabM RidgeCV | 8.665 | 8.61646 |
-| **+ target encoding + leakage fix** | 8.858 | **8.61458** |
+| + target encoding + leakage fix | 8.858 | 8.61458 |
+| **+ LGB leakage fix + target enc** | - | **8.61510** |
 
 ---
 
@@ -167,6 +168,10 @@ Model struggles with low-performing students. Try:
 5. fit_transform on train, transform on test (not fit_transform on both!)
 6. Model struggles most with low-performing students (low study_hours, low sleep, low scores)
 7. 960 predictions over 100, 322 predictions under 19 - clipping may help
+8. LR predictions as feature must be OOF to avoid leakage
+9. Target encoding must be done per-fold in CV, then full data for test
+10. After fixing leakage: LGB coefficient flipped negative→positive, TabM took over correction role
+11. XGB native categorical (coef ~1.0) dominates the blend
 
 ## Residual Analysis Findings
 - Categorical features: tight error variance (~6.8-7.0) - not much differentiation
