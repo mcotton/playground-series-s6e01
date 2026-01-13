@@ -197,23 +197,41 @@ def find_next_submission_file(data_dir='./archive/'):
     return next_file
 
 def linear_formula(df):
-    # Encode ordinals
-    sq_enc = df['sleep_quality'].map({'poor': 0, 'average': 1, 'good': 2})
-    fr_enc = df['facility_rating'].map({'low': 0, 'medium': 1, 'high': 2})
+    # # Encode ordinals
+    # sq_enc = df['sleep_quality'].map({'poor': 0, 'average': 1, 'good': 2})
+    # fr_enc = df['facility_rating'].map({'low': 0, 'medium': 1, 'high': 2})
     
-    # Method dummies (1 if match, 0 otherwise)
-    m_group = (df['study_method'] == 'group study').astype(float)
-    m_mixed = (df['study_method'] == 'mixed').astype(float)
-    m_online = (df['study_method'] == 'online videos').astype(float)
-    m_self = (df['study_method'] == 'self-study').astype(float)
+    # # Method dummies (1 if match, 0 otherwise)
+    # m_group = (df['study_method'] == 'group study').astype(float)
+    # m_mixed = (df['study_method'] == 'mixed').astype(float)
+    # m_online = (df['study_method'] == 'online videos').astype(float)
+    # m_self = (df['study_method'] == 'self-study').astype(float)
     
-    return (5.68
-          + 5.6767 * df['study_hours']
-          + 0.3123 * df['class_attendance']
-          + 1.3222 * df['sleep_hours']
-          + 4.4592 * sq_enc
-          + 3.6387 * fr_enc
-          - 7.2365 * m_group
-          - 4.4555 * m_mixed
-          - 8.2888 * m_online
-          - 9.1119 * m_self)
+    # return (5.68
+    #       + 5.6767 * df['study_hours']
+    #       + 0.3123 * df['class_attendance']
+    #       + 1.3222 * df['sleep_hours']
+    #       + 4.4592 * sq_enc
+    #       + 3.6387 * fr_enc
+    #       - 7.2365 * m_group
+    #       - 4.4555 * m_mixed
+    #       - 8.2888 * m_online
+    #       - 9.1119 * m_self)
+    LUT = {
+        'sleep_quality': {'good': 5, 'average': 0, 'poor': -5},
+        'facility_rating': {'high': 4, 'medium': 0, 'low': -4},
+        'study_method': {
+            'coaching': 10,
+            'mixed': 5,
+            'group study': 2,
+            'online videos': 1,
+            'self-study': 0
+        }
+    }
+
+    return ( 6.0 * df['study_hours'] + 0.35 * df['class_attendance'] \
+            + 1.5 * df['sleep_hours'] + \
+            + df['sleep_quality'].map(LUT['sleep_quality']) \
+            + df['study_method'].map(LUT['study_method']) \
+            + df['facility_rating'].map(LUT['facility_rating'])
+           )

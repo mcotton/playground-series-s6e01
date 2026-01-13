@@ -19,11 +19,12 @@
 | XGB + XGB native + LGB + TabM RidgeCV | - | 8.68739 |
 | XGB tuned + XGB native + LGB + TabM RidgeCV | 8.665 | 8.61646 |
 | + target encoding + leakage fix (XGB only) | 8.858 | 8.61458 |
-| **+ KNN (5 features, k=100, coef=-0.024)** | 8.658 | **8.61454** |
+| + KNN (5 features, k=100, coef=-0.024) | 8.658 | 8.61454 |
+| **+ manual linear formula as feature** | - | **8.61303** |
 
 ---
 
-## Current Best Configuration (LB: 8.61454)
+## Current Best Configuration (LB: 8.61303)
 
 ### Model Details
 | Notebook | OOF RMSE | LR Feature | Target Encoding | Feature Count |
@@ -160,3 +161,4 @@
 15. **CV-LB inversion = configuration issue** - feature inconsistency between models causes this
 16. **Models need different configs** - XGB benefits from OOF + target encoding; LGB works best with leaky LR and no target encoding
 17. **KNN needs few features** - curse of dimensionality is real; 5 features worked, 21 features got coef=0.000
+18. **Manual formula > lr_preds** - hand-crafted formula with domain knowledge can outperform automated LR
