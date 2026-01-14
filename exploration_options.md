@@ -53,49 +53,61 @@
 
 ## To Explore (Ranked by Expected Impact)
 
-### TIER 1: High Impact (likely to improve LB)
+### TIER 0: Simple Steps We Skipped (do these first!)
 
-**1. Tune LightGBM** - LGB is underperforming (8.75 vs XGB's 8.67), room for improvement
+**1. Basic EDA Checks**
+- [ ] Compare train vs test distributions - are they the same?
+- [ ] Look at prediction distribution vs actual distribution
+- [ ] Check for outliers or weird values
+
+**2. Simple Blending Comparison**
+- [ ] Simple average vs RidgeCV - does fancy blending actually help?
+- [ ] Median vs mean blending
+- [ ] Try different blend weights manually
+
+**3. LightGBM Tuning** - Still at defaults! We tuned XGB but forgot LGB
 - [ ] Match XGB params: n_estimators=2500, learning_rate=0.04, max_depth=5
-- [x] ~~Add target encoding to LGB~~ - tried, made score worse (CV-LB inversion)
+- [x] ~~Add target encoding to LGB~~ - tried, made score worse
 - [x] Keep leaky LR - confirmed, this works best for LGB
 
-**2. Multi-level Stacking** - Learn meta-learning techniques
-- [ ] Level 2 stacking - train new XGB on Level 1 OOF predictions
-- [ ] Use all 4 OOF arrays as features for meta-model
+**4. Simple Feature Engineering**
+- [ ] Frequency encoding - how common is each category? (one line of code)
+- [ ] Bin numerical features into low/med/high
+- [ ] Check groupby means for ALL features (like we did for manual formula)
 
-**3. Try 10-fold CV** - More stable estimates, better generalization
+**5. Post-processing**
+- [ ] Round predictions to nearest 0.5 or 1.0?
+- [ ] Check if prediction bounds match actual bounds
+- [ ] Analyze residuals of final predictions
+
+### TIER 1: Medium Complexity (after simple steps)
+
+**6. Multi-level Stacking** - Learn meta-learning techniques
+- [ ] Level 2 stacking - train new XGB on Level 1 OOF predictions
+- [ ] Use all OOF arrays as features for meta-model
+
+**7. Try 10-fold CV** - More stable estimates
 - [ ] Increase from 5-fold to 10-fold for all models
 
-### TIER 2: Medium Impact (worth trying)
-
-**4. More Diverse Models** - Blend benefits from diversity
-- [ ] ElasticNet - linear with L1+L2 regularization (different from LR)
+**8. More Diverse Models**
+- [ ] ElasticNet - linear with L1+L2 regularization
 - [ ] ExtraTrees - different splitting strategy than RF
-- [ ] Re-try CatBoost in 5-model blend - might help with more models
+- [ ] Re-try CatBoost in 5-model blend
 
-**5. XGBoost Further Tuning**
+### TIER 2: Lower Priority
+
+**9. XGBoost Further Tuning**
 - [ ] Try reg_alpha and reg_lambda (L1/L2 regularization)
 - [ ] Try learning_rate=0.03 with n_estimators=3500
 
-**6. Target Transformation**
+**10. Target Transformation**
 - [ ] np.log1p(exam_score) - train models, np.expm1() predictions
-- [ ] May help with extreme values
-
-### TIER 3: Lower Priority (diminishing returns expected)
-
-**Feature Engineering**
-- [ ] Frequency encoding - encode by category frequency
-- [ ] Combination/interaction encoding - combine categoricals, then target encode
-- [ ] Numeric binning + encoding - bin numerics, then target encode
-- [x] Target encoding (OOF) - already done, minimal improvement
 
 **Other Ideas**
 - [ ] Pseudo-labeling - use high-confidence test predictions
-- [ ] LightGBM native categorical - LGB also supports it
-- [ ] Test dropping LightGBM from blend - coefficient is negative but helps
+- [ ] LightGBM native categorical
 
-### TIER 4: Skipped (Kaggle tricks or won't help)
+### TIER 3: Skipped (Kaggle tricks or won't help)
 
 - [ ] ~~Seed averaging~~ - Kaggle trick, not transferable to real projects
 - [x] Feature interactions (study*attendance, etc.) - hurt LB
@@ -107,6 +119,11 @@
 ---
 
 ### Completed Explorations
+
+**Residual Prediction (predict residual instead of target)**
+- [x] XGBoost predicting residuals - didn't help (LB 8.61415 vs 8.61303)
+- [x] LightGBM predicting residuals - worse CV, didn't submit
+- **Conclusion:** XGBoost is flexible enough to learn the same thing either way. No benefit from explicit residual prediction.
 
 **Residual Analysis**
 - [x] Check which categorical groups have highest errors - little variance (~6.8-7.0)
@@ -162,3 +179,4 @@
 16. **Models need different configs** - XGB benefits from OOF + target encoding; LGB works best with leaky LR and no target encoding
 17. **KNN needs few features** - curse of dimensionality is real; 5 features worked, 21 features got coef=0.000
 18. **Manual formula > lr_preds** - hand-crafted formula with domain knowledge can outperform automated LR
+19. **Start simple** - `groupby().mean()` often reveals everything; don't jump to complex models before basic EDA
