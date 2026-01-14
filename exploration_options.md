@@ -65,8 +65,8 @@
 - [ ] Median vs mean blending
 - [ ] Try different blend weights manually
 
-**3. LightGBM Tuning** - Still at defaults! We tuned XGB but forgot LGB
-- [ ] Match XGB params: n_estimators=2500, learning_rate=0.04, max_depth=5
+**3. LightGBM Tuning** - Tested, keeping defaults is better for diversity
+- [x] Match XGB params: n_estimators=2500, learning_rate=0.04, max_depth=5 - **hurt LB** (see below)
 - [x] ~~Add target encoding to LGB~~ - tried, made score worse
 - [x] Keep leaky LR - confirmed, this works best for LGB
 
@@ -125,6 +125,13 @@
 - [x] LightGBM predicting residuals - worse CV, didn't submit
 - **Conclusion:** XGBoost is flexible enough to learn the same thing either way. No benefit from explicit residual prediction.
 
+**LightGBM Tuning**
+- [x] Matched XGB params: n_estimators=2500, max_depth=5, learning_rate=0.04, subsample=0.8, max_bin=2048
+- [x] Individual CV improved significantly: 8.7504 → 8.6783 (-0.072)
+- [x] But LB got worse: 8.61303 → 8.61390
+- [x] Coefficients shifted: LGB flipped from -0.122 to +0.282, XGB native dropped from 1.118 to 0.793
+- **Conclusion:** Tuned LGB became too similar to XGB native, losing diversity. Rolled back to defaults.
+
 **Residual Analysis**
 - [x] Check which categorical groups have highest errors - little variance (~6.8-7.0)
 - [x] Check which numerical ranges have highest errors - high variance found
@@ -180,3 +187,4 @@
 17. **KNN needs few features** - curse of dimensionality is real; 5 features worked, 21 features got coef=0.000
 18. **Manual formula > lr_preds** - hand-crafted formula with domain knowledge can outperform automated LR
 19. **Start simple** - `groupby().mean()` often reveals everything; don't jump to complex models before basic EDA
+20. **Don't tune all models the same** - LGB with XGB params improved individual CV but hurt LB; similar configs = correlated predictions = less ensemble diversity
