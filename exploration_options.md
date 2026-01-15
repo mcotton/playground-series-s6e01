@@ -56,12 +56,12 @@
 ### TIER 0: Simple Steps We Skipped (do these first!)
 
 **1. Basic EDA Checks**
-- [ ] Compare train vs test distributions - are they the same?
+- [x] Compare train vs test distributions - very similar, no domain shift to exploit
 - [ ] Look at prediction distribution vs actual distribution
 - [ ] Check for outliers or weird values
 
 **2. Simple Blending Comparison**
-- [ ] Simple average vs RidgeCV - does fancy blending actually help?
+- [x] Simple average vs RidgeCV - RidgeCV wins (8.6708 vs 8.7297), negative coefficients do real work
 - [ ] Median vs mean blending
 - [ ] Try different blend weights manually
 
@@ -71,14 +71,14 @@
 - [x] Keep leaky LR - confirmed, this works best for LGB
 
 **4. Simple Feature Engineering**
-- [ ] Frequency encoding - how common is each category? (one line of code)
+- [x] Frequency encoding - tried on all models, all CVs got worse, skipped
 - [ ] Bin numerical features into low/med/high
 - [ ] Check groupby means for ALL features (like we did for manual formula)
 
 **5. Post-processing**
-- [ ] Round predictions to nearest 0.5 or 1.0?
+- [x] Round predictions - exam_score has 1 decimal precision, rounding to 1 decimal is neutral (8.6708 vs 8.6709)
 - [ ] Check if prediction bounds match actual bounds
-- [ ] Analyze residuals of final predictions
+- [x] Analyze residuals of final predictions - no categorical bias (all groups ±0.01), study_hours bins have similar error (6.7-7.1), remaining error appears to be irreducible noise
 
 ### TIER 1: Medium Complexity (after simple steps)
 
