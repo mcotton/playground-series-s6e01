@@ -72,7 +72,7 @@
 
 **4. Simple Feature Engineering**
 - [x] Frequency encoding - tried on all models, all CVs got worse, skipped
-- [ ] Bin numerical features into low/med/high
+- [x] Bin numerical features - checked with qcut/boxplots, relationships are linear or flat, no natural breakpoints
 - [ ] Check groupby means for ALL features (like we did for manual formula)
 
 **5. Post-processing**
@@ -106,6 +106,7 @@
 **Other Ideas**
 - [ ] Pseudo-labeling - use high-confidence test predictions
 - [ ] LightGBM native categorical
+- [ ] Tune LUT values in linear_formula - use scipy.optimize.minimize (not genetic algorithms - problem is convex for formula RMSE, or use Optuna if optimizing for XGB RMSE)
 
 ### TIER 3: Skipped (Kaggle tricks or won't help)
 
