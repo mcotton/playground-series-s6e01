@@ -109,25 +109,32 @@
 - [ ] LightGBM native categorical
 - [ ] Tune LUT values in linear_formula - use scipy.optimize.minimize (not genetic algorithms - problem is convex for formula RMSE, or use Optuna if optimizing for XGB RMSE)
 
-### HIGH PRIORITY: Systematic Feature Engineering
+### Systematic Feature Engineering - TESTED, DIDN'T HELP
 **Reference:** Single XGBoost with 100+ features achieves 8.54 (vs our 8.61 with ensemble)
 
-The gap is **feature engineering**, not model complexity. To get from ~30 to 100+ features:
+**Results:**
+| Approach | CV Result | vs Baseline |
+|----------|-----------|-------------|
+| Baseline (linear_pred only) | **8.6657** | - |
+| + Numerical interactions (18 features) | 8.7232 | worse |
+| + Categorical pair target encoding (21 pairs) | 8.6797 | worse |
+| - linear_pred + all features | 8.7417 | much worse |
+| + linear_pred polynomials only | 8.6659 | neutral |
+| Full blender with polynomials + clustering | LB 8.63883 | worse than 8.61303 |
 
-- [ ] **Numerical interactions** (6 pairs × 3 ops = 18 features):
-  - `f1 * f2`, `f1 / f2`, `f1 + f2` for all numerical pairs
-- [ ] **Polynomial features** (4 × 2 = 8 features):
-  - `f ** 2`, `sqrt(f)` for all numericals
-- [ ] **Categorical combination target encoding** (21 pairs):
-  - `groupby([cat1, cat2])['exam_score'].transform('mean')` for all categorical pairs
-- [ ] **Numerical × Categorical** (4 × 7 = 28 features):
-  - `numerical * categorical_target_encoded`
-- [ ] **Groupby aggregations beyond mean**:
-  - std, min, max, count for each categorical
-- [ ] **Three-way categorical combinations**:
-  - `groupby([cat1, cat2, cat3]).mean()`
+**Conclusion:** linear_pred is so dominant (93% importance) that adding features just adds noise. XGBoost already has what it needs from the formula.
 
-**Key insight:** We tried a few interactions and they hurt individually, but 100+ features together with XGBoost's feature selection might work better.
+**The 8.54 gap remains unexplained.** The top solution must be doing something fundamentally different:
+- Maybe a better formula than our linear_pred
+- Maybe a completely different feature engineering approach
+- Maybe using the original dataset differently
+- Maybe hyperparameter tuning we haven't tried
+
+**Not worth pursuing further:**
+- [x] Numerical interactions - hurt CV
+- [x] Categorical pair target encoding - hurt CV
+- [x] Polynomial features of linear_pred - neutral
+- [x] Feature clustering - hurt LB
 
 ### TIER 3: Skipped (Kaggle tricks or won't help)
 
@@ -216,3 +223,5 @@ The gap is **feature engineering**, not model complexity. To get from ~30 to 100
 18. **Manual formula > lr_preds** - hand-crafted formula with domain knowledge can outperform automated LR
 19. **Start simple** - `groupby().mean()` often reveals everything; don't jump to complex models before basic EDA
 20. **Don't tune all models the same** - LGB with XGB params improved individual CV but hurt LB; similar configs = correlated predictions = less ensemble diversity
+21. **A dominant feature blocks other features** - linear_pred has 93% importance; adding more features just adds noise because XGBoost already has what it needs
+22. **More features ≠ better** - systematic feature engineering (interactions, polynomials, categorical pairs) all hurt CV when a strong formula feature exists
