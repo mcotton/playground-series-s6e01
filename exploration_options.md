@@ -83,8 +83,9 @@
 ### TIER 1: Medium Complexity (after simple steps)
 
 **6. Multi-level Stacking** - Learn meta-learning techniques
-- [ ] Level 2 stacking - train new XGB on Level 1 OOF predictions
-- [ ] Use all OOF arrays as features for meta-model
+- [x] Tried XGB as meta-learner instead of RidgeCV
+- [x] XGB meta CV: 8.6633, RidgeCV CV: 8.6583 - **RidgeCV wins**
+- **Conclusion:** Linear blend is already optimal. No non-linear structure to exploit.
 
 **7. Try 10-fold CV** - More stable estimates
 - [ ] Increase from 5-fold to 10-fold for all models
@@ -107,6 +108,26 @@
 - [ ] Pseudo-labeling - use high-confidence test predictions
 - [ ] LightGBM native categorical
 - [ ] Tune LUT values in linear_formula - use scipy.optimize.minimize (not genetic algorithms - problem is convex for formula RMSE, or use Optuna if optimizing for XGB RMSE)
+
+### HIGH PRIORITY: Systematic Feature Engineering
+**Reference:** Single XGBoost with 100+ features achieves 8.54 (vs our 8.61 with ensemble)
+
+The gap is **feature engineering**, not model complexity. To get from ~30 to 100+ features:
+
+- [ ] **Numerical interactions** (6 pairs × 3 ops = 18 features):
+  - `f1 * f2`, `f1 / f2`, `f1 + f2` for all numerical pairs
+- [ ] **Polynomial features** (4 × 2 = 8 features):
+  - `f ** 2`, `sqrt(f)` for all numericals
+- [ ] **Categorical combination target encoding** (21 pairs):
+  - `groupby([cat1, cat2])['exam_score'].transform('mean')` for all categorical pairs
+- [ ] **Numerical × Categorical** (4 × 7 = 28 features):
+  - `numerical * categorical_target_encoded`
+- [ ] **Groupby aggregations beyond mean**:
+  - std, min, max, count for each categorical
+- [ ] **Three-way categorical combinations**:
+  - `groupby([cat1, cat2, cat3]).mean()`
+
+**Key insight:** We tried a few interactions and they hurt individually, but 100+ features together with XGBoost's feature selection might work better.
 
 ### TIER 3: Skipped (Kaggle tricks or won't help)
 
@@ -132,6 +153,12 @@
 - [x] But LB got worse: 8.61303 → 8.61390
 - [x] Coefficients shifted: LGB flipped from -0.122 to +0.282, XGB native dropped from 1.118 to 0.793
 - **Conclusion:** Tuned LGB became too similar to XGB native, losing diversity. Rolled back to defaults.
+
+**Forum Origin Target Encoding Approach**
+- [x] Tried removing linear_pred and adding binned numerical origin target encoding (orig_te_study_hours, etc.)
+- [x] CV got worse: 8.6868 vs 8.6657 with linear_pred
+- [x] Feature importances didn't match forum graph - orig_te_study_hours had 0% importance (should be 28%)
+- **Conclusion:** linear_pred is more effective than forum's approach. Reverted.
 
 **Residual Analysis**
 - [x] Check which categorical groups have highest errors - little variance (~6.8-7.0)
