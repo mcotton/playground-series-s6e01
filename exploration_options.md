@@ -20,11 +20,13 @@
 | XGB tuned + XGB native + LGB + TabM RidgeCV | 8.665 | 8.61646 |
 | + target encoding + leakage fix (XGB only) | 8.858 | 8.61458 |
 | + KNN (5 features, k=100, coef=-0.024) | 8.658 | 8.61454 |
-| **+ manual linear formula as feature** | - | **8.61303** |
+| + manual linear formula as feature | - | 8.61303 |
+| + remove exam_difficulty from XGB native | - | 8.61240 |
+| **+ tweak KNN, remove sleep_hours from KNN** | - | **8.61235** |
 
 ---
 
-## Current Best Configuration (LB: 8.61303)
+## Current Best Configuration (LB: 8.61235)
 
 ### Model Details
 | Notebook | OOF RMSE | LR Feature | Target Encoding | Feature Count |
@@ -225,3 +227,4 @@
 20. **Don't tune all models the same** - LGB with XGB params improved individual CV but hurt LB; similar configs = correlated predictions = less ensemble diversity
 21. **A dominant feature blocks other features** - linear_pred has 93% importance; adding more features just adds noise because XGBoost already has what it needs
 22. **More features ≠ better** - systematic feature engineering (interactions, polynomials, categorical pairs) all hurt CV when a strong formula feature exists
+23. **Model-specific feature removal helps diversity** - removing exam_difficulty from XGB native and sleep_hours from KNN improved LB; removing same features from all models hurt (reduces diversity)
