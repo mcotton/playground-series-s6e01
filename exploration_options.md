@@ -87,7 +87,10 @@
 **6. Multi-level Stacking** - Learn meta-learning techniques
 - [x] Tried XGB as meta-learner instead of RidgeCV
 - [x] XGB meta CV: 8.6633, RidgeCV CV: 8.6583 - **RidgeCV wins**
-- **Conclusion:** Linear blend is already optimal. No non-linear structure to exploit.
+- [x] Two-level stacking: RidgeCV output fed into second RidgeCV
+- [x] Level 1 RMSE: 8.6578, Level 2 RMSE: 8.6575 (tiny improvement)
+- [x] LB: 8.61235 (same as before) - keeping it since not hurting
+- **Conclusion:** Linear blend is already optimal. Two-level adds complexity but neutral on LB.
 
 **7. Try 10-fold CV** - More stable estimates
 - [ ] Increase from 5-fold to 10-fold for all models
