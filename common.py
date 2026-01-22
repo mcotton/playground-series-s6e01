@@ -142,7 +142,10 @@ def make_new_features(df):
     df['linear_pred'] = linear_formula(df)
 
     df['_study_hours_sin'] = np.sin(2 * np.pi * df['study_hours'] / 12).astype('float32')
-    df['_class_attendance_sin'] = np.sin(2 * np.pi * df['class_attendance'] / 12).astype('float32') 
+    # df['_class_attendance_sin'] = np.sin(2 * np.pi * df['class_attendance'] / 12).astype('float32')
+
+    # df['study_hours_int'] = df['study_hours'].round().astype(int)
+    # df['class_attendace_int'] = df['class_attendance'].round().astype(int)
     
     return df
 
