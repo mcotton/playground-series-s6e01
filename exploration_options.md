@@ -118,6 +118,8 @@
 - Used KNN to find neighbor variance as confidence measure
 - Distribution: 10th pct = 5.50 variance (27K rows), 25th pct = 6.69 (67K rows)
 - Pseudo-label stats matched training well (mean 64.95 vs 62.51)
+- Also checked ensemble variance (model disagreement): mean 1.23, 10th pct 0.22
+- Low ensemble variance = models agree = good blend, but also = pseudo-labels won't add new info
 - **Skipped because:** Adding 27K "easy" rows to 630K training = only 4% more data of the least informative type
 - Pseudo-labeling helps with limited data or diverse cases; we have neither
 
