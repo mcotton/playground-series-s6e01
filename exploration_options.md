@@ -93,7 +93,8 @@
 - **Conclusion:** Linear blend is already optimal. Two-level adds complexity but neutral on LB.
 
 **7. Try 10-fold CV** - More stable estimates
-- [ ] Increase from 5-fold to 10-fold for all models
+- [x] Skipped - CV-LB correlation already good; with 630K rows, 5-fold is sufficient
+- 10-fold mainly helps with noisy CV or small datasets (neither applies here)
 
 **8. More Diverse Models**
 - [ ] ElasticNet - linear with L1+L2 regularization
@@ -112,7 +113,7 @@
 **Other Ideas**
 - [x] Pseudo-labeling - explored but skipped (see below)
 - [ ] LightGBM native categorical
-- [ ] Tune LUT values in linear_formula - use scipy.optimize.minimize (not genetic algorithms - problem is convex for formula RMSE, or use Optuna if optimizing for XGB RMSE)
+- [x] Tune LUT values in linear_formula - **tried, hurt LB** (see below)
 
 **Pseudo-labeling Analysis**
 - Used KNN to find neighbor variance as confidence measure
@@ -181,6 +182,13 @@
 - [x] Feature importances didn't match forum graph - orig_te_study_hours had 0% importance (should be 28%)
 - **Conclusion:** linear_pred is more effective than forum's approach. Reverted.
 
+**LUT Value Optimization**
+- [x] Used scipy.optimize.minimize (Nelder-Mead) to tune 11 formula parameters
+- [x] Formula RMSE improved: 9.0381 → 8.9275 (better in isolation)
+- [x] But XGB CV got worse: 8.8575 → 8.8589, XGB native: 8.6651 → 8.6656
+- [x] LB got worse: 8.61235 → 8.61632
+- **Conclusion:** Component optimization ≠ system optimization. XGBoost was calibrated to work with the "suboptimal" formula; its imperfections give XGBoost something to correct. Reverted.
+
 **Residual Analysis**
 - [x] Check which categorical groups have highest errors - little variance (~6.8-7.0)
 - [x] Check which numerical ranges have highest errors - high variance found
@@ -241,3 +249,4 @@
 22. **More features ≠ better** - systematic feature engineering (interactions, polynomials, categorical pairs) all hurt CV when a strong formula feature exists
 23. **Model-specific feature removal helps diversity** - removing exam_difficulty from XGB native and sleep_hours from KNN improved LB; removing same features from all models hurt (reduces diversity)
 24. **Pseudo-labeling needs limited data or diverse cases** - with 630K rows, adding confident (easy) predictions just confirms what model already knows; not worth the complexity
+25. **Component optimization ≠ system optimization** - optimizing linear_pred formula in isolation hurt XGBoost CV and LB; the "suboptimal" formula gives XGBoost room to correct
