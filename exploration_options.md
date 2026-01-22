@@ -110,9 +110,16 @@
 - [ ] np.log1p(exam_score) - train models, np.expm1() predictions
 
 **Other Ideas**
-- [ ] Pseudo-labeling - use high-confidence test predictions
+- [x] Pseudo-labeling - explored but skipped (see below)
 - [ ] LightGBM native categorical
 - [ ] Tune LUT values in linear_formula - use scipy.optimize.minimize (not genetic algorithms - problem is convex for formula RMSE, or use Optuna if optimizing for XGB RMSE)
+
+**Pseudo-labeling Analysis**
+- Used KNN to find neighbor variance as confidence measure
+- Distribution: 10th pct = 5.50 variance (27K rows), 25th pct = 6.69 (67K rows)
+- Pseudo-label stats matched training well (mean 64.95 vs 62.51)
+- **Skipped because:** Adding 27K "easy" rows to 630K training = only 4% more data of the least informative type
+- Pseudo-labeling helps with limited data or diverse cases; we have neither
 
 ### Systematic Feature Engineering - TESTED, DIDN'T HELP
 **Reference:** Single XGBoost with 100+ features achieves 8.54 (vs our 8.61 with ensemble)
@@ -231,3 +238,4 @@
 21. **A dominant feature blocks other features** - linear_pred has 93% importance; adding more features just adds noise because XGBoost already has what it needs
 22. **More features ≠ better** - systematic feature engineering (interactions, polynomials, categorical pairs) all hurt CV when a strong formula feature exists
 23. **Model-specific feature removal helps diversity** - removing exam_difficulty from XGB native and sleep_hours from KNN improved LB; removing same features from all models hurt (reduces diversity)
+24. **Pseudo-labeling needs limited data or diverse cases** - with 630K rows, adding confident (easy) predictions just confirms what model already knows; not worth the complexity
