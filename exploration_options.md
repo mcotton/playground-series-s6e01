@@ -22,11 +22,12 @@
 | + KNN (5 features, k=100, coef=-0.024) | 8.658 | 8.61454 |
 | + manual linear formula as feature | - | 8.61303 |
 | + remove exam_difficulty from XGB native | - | 8.61240 |
-| **+ tweak KNN, remove sleep_hours from KNN** | - | **8.61235** |
+| + tweak KNN, remove sleep_hours from KNN | - | 8.61235 |
+| **+ sine transforms (study_hours, class_attendance)** | - | **8.60878** |
 
 ---
 
-## Current Best Configuration (LB: 8.61235)
+## Current Best Configuration (LB: 8.60878)
 
 ### Model Details
 | Notebook | OOF RMSE | LR Feature | Target Encoding | Feature Count |
@@ -115,6 +116,12 @@
 - [ ] LightGBM native categorical
 - [x] Tune LUT values in linear_formula - **tried, hurt LB** (see below)
 
+**Non-linear Transforms to Try (based on sine success)**
+- [ ] Cosine transforms: `cos(2π * study_hours / 12)`, `cos(2π * class_attendance / 12)`
+- [ ] Sine/cosine of sleep_hours: `sin(2π * sleep_hours / 12)`
+- [ ] Different periods: try period 6, 24 instead of 12
+- [ ] Other transforms: log1p, sqrt, squared
+
 **Pseudo-labeling Analysis**
 - Used KNN to find neighbor variance as confidence measure
 - Distribution: 10th pct = 5.50 variance (27K rows), 25th pct = 6.69 (67K rows)
@@ -189,6 +196,13 @@
 - [x] LB got worse: 8.61235 → 8.61632
 - **Conclusion:** Component optimization ≠ system optimization. XGBoost was calibrated to work with the "suboptimal" formula; its imperfections give XGBoost something to correct. Reverted.
 
+**Sine Transform Features (from forums)**
+- [x] Added: `sin(2π * study_hours / 12)` and `sin(2π * class_attendance / 12)`
+- [x] study_hours_sin has -0.5 correlation with exam_score (vs 0.76 for raw study_hours)
+- [x] Creates non-linear view: peaks at ~3 hours, negative at ~8 hours
+- [x] **LB improved: 8.61235 → 8.60878**
+- **Key insight:** Non-linear transforms add diversity even when derived from same variable
+
 **Residual Analysis**
 - [x] Check which categorical groups have highest errors - little variance (~6.8-7.0)
 - [x] Check which numerical ranges have highest errors - high variance found
@@ -250,3 +264,4 @@
 23. **Model-specific feature removal helps diversity** - removing exam_difficulty from XGB native and sleep_hours from KNN improved LB; removing same features from all models hurt (reduces diversity)
 24. **Pseudo-labeling needs limited data or diverse cases** - with 630K rows, adding confident (easy) predictions just confirms what model already knows; not worth the complexity
 25. **Component optimization ≠ system optimization** - optimizing linear_pred formula in isolation hurt XGBoost CV and LB; the "suboptimal" formula gives XGBoost room to correct
+26. **Non-linear transforms add diversity** - sine transform of study_hours (-0.5 corr) adds different view than raw study_hours (0.76 corr); same data, different perspective helps
