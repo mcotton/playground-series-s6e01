@@ -40,12 +40,10 @@
 ## Still To Explore
 
 **High Potential:**
-- [ ] Add original 20K dataset to training data
 - [ ] Different periods for sin/cos (6, 8, 24)
 
 **Medium Potential:**
 - [ ] Target transformation (log1p)
-- [ ] LightGBM native categorical
 - [ ] ElasticNet / ExtraTrees for diversity
 
 **Low Priority:**
@@ -75,6 +73,9 @@
 6. **Forum origin target encoding** - didn't match their results
 7. **Pseudo-labeling** - 630K rows is enough, confident predictions don't add info
 8. **Multi-level XGB stacking** - RidgeCV already optimal
+9. **Adding original 20K dataset** - CV worse (8.6575 → 8.6869); test is synthetic, original patterns don't match
+10. **LightGBM native categorical** - tiny CV improvement (8.7045 → 8.6987), no LB improvement
+11. **Simplifying to 2 models** - ElasticNet zeroed 5/7 models, but LB worse; "redundant" models are error correctors
 
 ---
 
@@ -107,6 +108,9 @@
 26. **Non-linear transforms add diversity** - sine transform of study_hours (-0.5 corr) adds different view than raw study_hours (0.76 corr); same data, different perspective helps
 27. **Residual correlation predicts feature value** - study_hours_sin had 0.07 residual corr (helped), class_attendance_sin had 0.00 (didn't help); check residuals before adding features
 28. **Sine helps through split mechanics, not non-linearity** - even with linear relationships, sine lets XGBoost select middle ranges in one split
+29. **Original data hurts when test is synthetic** - Playground Series generates synthetic test data; original has different patterns that confuse the model
+30. **High correlation ≠ redundant** - OOF predictions 0.99+ correlated, ElasticNet zeros 5/7 models, but LB worse without them; they fix edge cases
+31. **ElasticNet for model selection** - L1 regularization identifies truly contributing models; useful diagnostic even if you keep all models
 
 ---
 
@@ -145,3 +149,22 @@
 - XGB meta-learner: worse than RidgeCV
 - Two-level RidgeCV: tiny improvement (0.0003), neutral on LB
 - Keeping two-level since not hurting
+
+### Original 20K Dataset ✓
+- Added original Exam_Score_Prediction.csv (20K rows) to training
+- CV got worse: 8.6575 → 8.6869
+- Reason: Test set is synthetic, follows synthetic patterns not original patterns
+- Reverted
+
+### LightGBM Native Categorical ✓
+- Used `categorical_feature` parameter instead of label encoding
+- CV improved slightly: 8.7045 → 8.6987
+- LB unchanged (8.60678 vs 8.60669)
+- Kept lgb_native but no significant gain
+
+### Model Simplification Analysis ✓
+- OOF correlation matrix: all models 0.987-0.999 correlated
+- ElasticNet zeroed 5/7 models: only xgb (0.103) + xgb_native (0.898) kept
+- But 2-model blend: CV 8.6550 (better), LB 8.612 (worse)
+- Negative-coefficient models act as error correctors on edge cases
+- Kept full 7-model ensemble
