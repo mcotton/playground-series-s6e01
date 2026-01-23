@@ -39,11 +39,7 @@
 
 ## Still To Explore
 
-**High Potential:**
-- [ ] Different periods for sin/cos (6, 8, 24)
-
 **Medium Potential:**
-- [ ] Target transformation (log1p)
 - [ ] ElasticNet / ExtraTrees for diversity
 
 **Low Priority:**
@@ -76,6 +72,8 @@
 9. **Adding original 20K dataset** - CV worse (8.6575 → 8.6869); test is synthetic, original patterns don't match
 10. **LightGBM native categorical** - tiny CV improvement (8.7045 → 8.6987), no LB improvement
 11. **Simplifying to 2 models** - ElasticNet zeroed 5/7 models, but LB worse; "redundant" models are error correctors
+12. **Different sin/cos periods** - all periods (6,8,10,12,14,16,24) have ~0 residual correlation; period=12 already captured the signal
+13. **Target transformation (log1p)** - skewness near zero (-0.048); inverted-U heteroscedasticity (middle has higher variance) not fixable with standard transforms
 
 ---
 
@@ -168,3 +166,19 @@
 - But 2-model blend: CV 8.6550 (better), LB 8.612 (worse)
 - Negative-coefficient models act as error correctors on edge cases
 - Kept full 7-model ensemble
+
+### Different Sin/Cos Periods ✓
+- Tested periods: 6, 8, 10, 12, 14, 16, 24
+- All residual correlations essentially zero (0.0001-0.0002)
+- Period=12 already captured the periodic signal
+- No benefit to trying other periods
+
+### Target Transformation ✓
+- Skewness: -0.048 (nearly symmetric, no skew to correct)
+- Heteroscedasticity pattern: inverted U-shape
+  - Low preds (16-25): std ~3.9
+  - Middle preds (42-68): std ~5.3-5.4 (highest)
+  - High preds (95-104): std ~3.5
+- Log1p designed for funnel shape, won't help inverted-U
+- Pattern reflects genuine uncertainty: extreme students are predictable, middle students have more variability
+- Skipped
