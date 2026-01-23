@@ -9,9 +9,10 @@
 | + XGB native + TabM | 8.665 | 8.616 |
 | + KNN + manual linear formula | 8.658 | 8.613 |
 | + model-specific feature removal | - | 8.612 |
-| **+ study_hours_sin + study_hours_cos** | **8.652** | **8.607** |
+| + study_hours_sin + study_hours_cos | 8.652 | 8.607 |
+| **+ ExtraTrees** | **8.651** | **8.606** |
 
-**Current Best: LB 8.60669** | Target: 8.54 | Gap: ~0.067
+**Current Best: LB 8.60595** | Target: 8.54 | Gap: ~0.066
 
 ---
 
@@ -25,6 +26,7 @@
 | LGB | Leaky LR, no target encoding | Error corrector |
 | TabM | Simple 21 features | Diversity |
 | KNN | 5 features (no sleep_hours), k=100 | Minor corrector |
+| ExtraTrees | All features incl linear_pred | Diversity (bagging vs boosting) |
 
 ### Key Features
 - `linear_pred`: Manual formula with LUT values (93% importance in XGB)
@@ -39,8 +41,10 @@
 
 ## Still To Explore
 
-**Medium Potential:**
-- [ ] ElasticNet / ExtraTrees for diversity
+**In Progress:**
+- [ ] ExtraTrees without linear_pred (for more diversity)
+
+**Low Priority:**
 
 **Low Priority:**
 - [ ] XGBoost reg_alpha/reg_lambda tuning
@@ -58,6 +62,7 @@
 5. **Sin/cos transforms** - different split mechanics, not capturing non-linearity
 6. **Leaky LR for LGB** - intentional "leak" works better than proper OOF
 7. **Residual correlation for feature selection** - predicts which features will help
+8. **ExtraTrees for diversity** - bagging vs boosting provides different predictions; 0.996 correlation but still helped LB
 
 ## What Didn't Work
 
@@ -111,6 +116,7 @@
 30. **High correlation ≠ redundant** - OOF predictions 0.99+ correlated, ElasticNet zeros 5/7 models, but LB worse without them; they fix edge cases
 31. **ElasticNet for model selection** - L1 regularization identifies truly contributing models; useful diagnostic even if you keep all models
 32. **Middle-range variance is irreducible** - Analyzed students with predictions 40-70 (highest error variance); residual means ~0 across all feature values; no systematic bias to fix; "average" students are inherently harder to predict
+33. **Bagging adds diversity even with high correlation** - ExtraTrees (0.996 corr, 8.84 RMSE) still improved LB when added to boosting ensemble; different algorithm families = different error patterns
 
 ---
 
@@ -193,3 +199,10 @@
 - Std consistent (~8.5-9.0) across all values
 - Conclusion: Remaining error is random noise, not missing signal
 - Middle-range students are inherently harder to predict (factors not in data)
+
+### ExtraTrees (in progress)
+- Added ExtraTrees with all features including linear_pred
+- Individual RMSE: 8.8402 (higher than XGB)
+- Correlation with xgb_native: 0.9957 (still high)
+- But added to blend: CV 8.6511, LB 8.60595 (new best!)
+- Next: try without linear_pred for more diversity
