@@ -74,6 +74,7 @@
 11. **Simplifying to 2 models** - ElasticNet zeroed 5/7 models, but LB worse; "redundant" models are error correctors
 12. **Different sin/cos periods** - all periods (6,8,10,12,14,16,24) have ~0 residual correlation; period=12 already captured the signal
 13. **Target transformation (log1p)** - skewness near zero (-0.048); inverted-U heteroscedasticity (middle has higher variance) not fixable with standard transforms
+14. **Middle-range student analysis** - no systematic residual patterns; remaining error is irreducible noise
 
 ---
 
@@ -109,6 +110,7 @@
 29. **Original data hurts when test is synthetic** - Playground Series generates synthetic test data; original has different patterns that confuse the model
 30. **High correlation ≠ redundant** - OOF predictions 0.99+ correlated, ElasticNet zeros 5/7 models, but LB worse without them; they fix edge cases
 31. **ElasticNet for model selection** - L1 regularization identifies truly contributing models; useful diagnostic even if you keep all models
+32. **Middle-range variance is irreducible** - Analyzed students with predictions 40-70 (highest error variance); residual means ~0 across all feature values; no systematic bias to fix; "average" students are inherently harder to predict
 
 ---
 
@@ -182,3 +184,12 @@
 - Log1p designed for funnel shape, won't help inverted-U
 - Pattern reflects genuine uncertainty: extreme students are predictable, middle students have more variability
 - Skipped
+
+### Middle-Range Student Analysis ✓
+- Analyzed students with predictions 40-70 (highest error variance)
+- Checked residual patterns by: study_hours, class_attendance, sleep_hours, age
+- Result: Residual means ~0 across ALL feature values
+- No systematic over/under-prediction for any feature value
+- Std consistent (~8.5-9.0) across all values
+- Conclusion: Remaining error is random noise, not missing signal
+- Middle-range students are inherently harder to predict (factors not in data)
