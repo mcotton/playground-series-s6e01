@@ -41,9 +41,6 @@
 
 ## Still To Explore
 
-**In Progress:**
-- [ ] ExtraTrees without linear_pred (for more diversity)
-
 **Low Priority:**
 
 **Low Priority:**
@@ -80,6 +77,7 @@
 12. **Different sin/cos periods** - all periods (6,8,10,12,14,16,24) have ~0 residual correlation; period=12 already captured the signal
 13. **Target transformation (log1p)** - skewness near zero (-0.048); inverted-U heteroscedasticity (middle has higher variance) not fixable with standard transforms
 14. **Middle-range student analysis** - no systematic residual patterns; remaining error is irreducible noise
+15. **ExtraTrees without linear_pred** - hoped to create diversity, but raw features contain same info; LB worse (8.60670 vs 8.60595)
 
 ---
 
@@ -117,6 +115,7 @@
 31. **ElasticNet for model selection** - L1 regularization identifies truly contributing models; useful diagnostic even if you keep all models
 32. **Middle-range variance is irreducible** - Analyzed students with predictions 40-70 (highest error variance); residual means ~0 across all feature values; no systematic bias to fix; "average" students are inherently harder to predict
 33. **Bagging adds diversity even with high correlation** - ExtraTrees (0.996 corr, 8.84 RMSE) still improved LB when added to boosting ensemble; different algorithm families = different error patterns
+34. **Removing derived features doesn't remove information** - Dropping linear_pred from ExtraTrees didn't reduce correlation much (0.9957→0.9935) because raw features contain the same information; model just reconstructs it less efficiently
 
 ---
 
@@ -200,9 +199,10 @@
 - Conclusion: Remaining error is random noise, not missing signal
 - Middle-range students are inherently harder to predict (factors not in data)
 
-### ExtraTrees (in progress)
+### ExtraTrees ✓
 - Added ExtraTrees with all features including linear_pred
 - Individual RMSE: 8.8402 (higher than XGB)
 - Correlation with xgb_native: 0.9957 (still high)
-- But added to blend: CV 8.6511, LB 8.60595 (new best!)
-- Next: try without linear_pred for more diversity
+- Added to blend: CV 8.6511, **LB 8.60595 (new best!)**
+- Tried without linear_pred: RMSE 8.8999, correlation 0.9935, LB 8.60670 (worse)
+- Conclusion: Keep linear_pred in ExtraTrees; removing it doesn't add meaningful diversity since raw features contain the same information
