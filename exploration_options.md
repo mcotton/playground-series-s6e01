@@ -10,9 +10,10 @@
 | + KNN + manual linear formula | 8.658 | 8.613 |
 | + model-specific feature removal | - | 8.612 |
 | + study_hours_sin + study_hours_cos | 8.652 | 8.607 |
-| **+ ExtraTrees** | **8.651** | **8.606** |
+| + ExtraTrees | 8.651 | 8.606 |
+| **+ clip to train min/max** | **8.651** | **8.606** |
 
-**Current Best: LB 8.60595** | Target: 8.54 | Gap: ~0.066
+**Current Best: LB 8.60579** | Target: 8.54 | Gap: ~0.066
 
 ---
 
@@ -46,7 +47,6 @@
 **Low Priority:**
 - [ ] XGBoost reg_alpha/reg_lambda tuning
 - [ ] Median blending
-- [ ] Check prediction bounds vs actual bounds
 
 ---
 
@@ -60,6 +60,7 @@
 6. **Leaky LR for LGB** - intentional "leak" works better than proper OOF
 7. **Residual correlation for feature selection** - predicts which features will help
 8. **ExtraTrees for diversity** - bagging vs boosting provides different predictions; 0.996 correlation but still helped LB
+9. **Clip to training set bounds** - clipping predictions to train min/max improved LB (8.60595 → 8.60579); synthetic test data has similar bounds
 
 ## What Didn't Work
 
@@ -118,6 +119,7 @@
 33. **Bagging adds diversity even with high correlation** - ExtraTrees (0.996 corr, 8.84 RMSE) still improved LB when added to boosting ensemble; different algorithm families = different error patterns
 34. **Removing derived features doesn't remove information** - Dropping linear_pred from ExtraTrees didn't reduce correlation much (0.9957→0.9935) because raw features contain the same information; model just reconstructs it less efficiently
 35. **Blind submission blending needs diverse submissions** - Averaging 7 submissions didn't help (8.60661 vs 8.60595); all submissions dominated by same linear_pred signal = highly correlated = no benefit from averaging
+36. **Clip predictions to training bounds** - Synthetic test data likely has similar min/max as training; clipping out-of-range predictions reduces RMSE penalty
 
 ---
 
