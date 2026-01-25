@@ -80,6 +80,7 @@
 14. **Middle-range student analysis** - no systematic residual patterns; remaining error is irreducible noise
 15. **ExtraTrees without linear_pred** - hoped to create diversity, but raw features contain same info; LB worse (8.60670 vs 8.60595)
 16. **Blind submission blending** - averaged 7 best submissions; LB 8.60661 (worse than 8.60595); submissions too similar to benefit from averaging
+17. **Rounding predictions to 1 decimal** - LB 8.60588 vs 8.60586; slightly worse, reverted
 
 ---
 
@@ -121,6 +122,7 @@
 35. **Blind submission blending needs diverse submissions** - Averaging 7 submissions didn't help (8.60661 vs 8.60595); all submissions dominated by same linear_pred signal = highly correlated = no benefit from averaging
 36. **Clip predictions to training bounds** - Synthetic test data likely has similar min/max as training; clipping out-of-range predictions reduces RMSE penalty
 37. **KNN: fewer features + uniform weights** - Removed age, changed to uniform weights, k=125; CV improved 8.9114→8.8594; simpler model may generalize better to private LB
+38. **Keep full precision in predictions** - Rounding to 1 decimal hurt LB slightly; RMSE benefits from extra decimal precision even if targets appear rounded
 
 ---
 
