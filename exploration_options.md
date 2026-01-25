@@ -26,7 +26,7 @@
 | XGB (native) | linear_pred, native categoricals (no exam_difficulty) | **Dominant** |
 | LGB | Leaky LR, no target encoding | Error corrector |
 | TabM | Simple 21 features | Diversity |
-| KNN | 5 features (no sleep_hours), k=100 | Minor corrector |
+| KNN | 4 features (no sleep_hours, no age), k=125, uniform weights | Minor corrector |
 | ExtraTrees | All features incl linear_pred | Diversity (bagging vs boosting) |
 
 ### Key Features
@@ -120,6 +120,7 @@
 34. **Removing derived features doesn't remove information** - Dropping linear_pred from ExtraTrees didn't reduce correlation much (0.9957→0.9935) because raw features contain the same information; model just reconstructs it less efficiently
 35. **Blind submission blending needs diverse submissions** - Averaging 7 submissions didn't help (8.60661 vs 8.60595); all submissions dominated by same linear_pred signal = highly correlated = no benefit from averaging
 36. **Clip predictions to training bounds** - Synthetic test data likely has similar min/max as training; clipping out-of-range predictions reduces RMSE penalty
+37. **KNN: fewer features + uniform weights** - Removed age, changed to uniform weights, k=125; CV improved 8.9114→8.8594; simpler model may generalize better to private LB
 
 ---
 
@@ -216,3 +217,12 @@
 - LB: 8.60661 (worse than best 8.60595)
 - All submissions highly correlated due to linear_pred dominance
 - Averaging correlated predictions just averages noise, doesn't reduce error
+
+### KNN Tuning ✓
+- Removed age feature (now 4 features: study_hours, class_attendance, linear_pred, study_hours_sin)
+- Changed weights from 'distance' to 'uniform'
+- Changed n_neighbors from 100 to 125
+- CV improved: 8.9114 → 8.8594
+- Blend CV improved: 8.6509
+- LB slightly worse: 8.60586 vs 8.60579
+- Decision: Keep improved KNN; trusting CV for private LB generalization
